@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_booking_ticket" model="mail.template">
+        <field name="name">Movie Booking: Ticket</field>
+        <field name="model_id" ref="model_movie_booking"/>
+        <field name="subject">Your tickets for {{ object.movie_id.name }} ({{ object.name }})</field>
+        <field name="email_from">{{ user.company_id.email_formatted or 'noreply@example.com' }}</field>
+        <field name="email_to">{{ object.customer_id.email }}</field>
+        <field name="report_template_ids" eval="[(4, ref('action_report_booking_ticket'))]"/>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; color: #333;">
+    <h2 style="color: #1ea83c;">Booking confirmed</h2>
+    <p>Hi <t t-out="object.customer_id.name or ''"/>,</p>
+    <p>Your tickets are confirmed. Your e-ticket is attached to this email as a PDF.</p>
+    <table style="width: 100%; border-collapse: collapse;">
+        <tr><td style="padding: 6px 0; color: #777;">Booking reference</td><td><b t-out="object.name"/></td></tr>
+        <tr><td style="padding: 6px 0; color: #777;">Movie</td><td><b t-out="object.movie_id.name"/></td></tr>
+        <tr><td style="padding: 6px 0; color: #777;">Theater</td><td><t t-out="object.theater_id.name"/>, <t t-out="object.theater_id.location"/></td></tr>
+        <tr><td style="padding: 6px 0; color: #777;">Show time</td><td><t t-out="object.show_time_text"/></td></tr>
+        <tr><td style="padding: 6px 0; color: #777;">Seats</td><td><b t-out="object.seat_numbers"/></td></tr>
+        <tr><td style="padding: 6px 0; color: #777;">Total</td><td><b>₹<t t-out="'%g' % object.total_amount"/></b></td></tr>
+        <tr>
+            <td style="padding: 6px 0; color: #777;">Payment</td>
+            <td>
+                <t t-if="object.payment_state == 'paid'">Paid (demo payment, ref <t t-out="object.payment_ref"/>)</t>
+                <t t-else="">Pay at the counter</t>
+            </td>
+        </tr>
+    </table>
+    <p style="margin-top: 20px;">Please show the attached ticket at the entrance. Enjoy the movie!</p>
+</div>
+        </field>
+    </record>
+</odoo>

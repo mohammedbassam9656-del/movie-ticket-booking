@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_theater_kanban" model="ir.ui.view">
+        <field name="name">movie.theater.kanban</field>
+        <field name="model">movie.theater</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="d-flex">
+                                <img class="me-3"
+                                     t-att-src="kanban_image('movie.theater', 'image_256', record.id.raw_value)"
+                                     alt="Theater"
+                                     style="width: 110px; height: 110px; object-fit: cover;"/>
+                                <div>
+                                    <strong class="fs-5"><field name="name"/></strong>
+                                    <div><i class="fa fa-map-marker me-1"/><field name="location"/></div>
+                                    <div>Seats: <field name="capacity"/></div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_theater_tree" model="ir.ui.view">
+        <field name="name">movie.theater.tree</field>
+        <field name="model">movie.theater</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="location"/>
+                <field name="normal_rows"/>
+                <field name="gold_rows"/>
+                <field name="platinum_rows"/>
+                <field name="seats_per_row"/>
+                <field name="capacity"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_theater_form" model="ir.ui.view">
+        <field name="name">movie.theater.form</field>
+        <field name="model">movie.theater</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="image_1920" widget="image" class="oe_avatar"
+                           options="{'preview_image': 'image_128'}"/>
+                    <group>
+                        <group string="Theater">
+                            <field name="name"/>
+                            <field name="location"/>
+                        </group>
+                        <group string="Seat Layout">
+                            <field name="seats_per_row"/>
+                            <field name="normal_rows"/>
+                            <field name="gold_rows"/>
+                            <field name="platinum_rows"/>
+                            <field name="capacity"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_theater" model="ir.actions.act_window">
+        <field name="name">Theaters</field>
+        <field name="res_model">movie.theater</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+</odoo>

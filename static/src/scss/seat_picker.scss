@@ -1,0 +1,148 @@
+$c-normal: #2b7de9;
+$c-gold: #d4a017;
+$c-platinum: #7b3fb5;
+$c-selected: #1ea83c;
+
+.o_seat_picker {
+    text-align: center;
+    overflow-x: auto;
+    padding: 20px 10px 10px;
+}
+
+.o_seat_stage {
+    margin: 0 auto 30px;
+    width: 65%;
+    max-width: 560px;
+}
+
+.o_seat_screen {
+    height: 42px;
+    border-top: 5px solid #8fa8c4;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: linear-gradient(to bottom, rgba(143, 168, 196, 0.35), transparent);
+}
+
+.o_seat_screen_text {
+    margin-top: 4px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #8a94a0;
+}
+
+.o_seat_tier_title {
+    margin: 22px 0 6px;
+    padding-top: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    border-top: 1px solid #e3e6ea;
+    &.o_tier_normal { color: $c-normal; }
+    &.o_tier_gold { color: $c-gold; }
+    &.o_tier_platinum { color: $c-platinum; }
+}
+
+.o_seat_row {
+    white-space: nowrap;
+}
+
+.o_seat_row_letter {
+    display: inline-block;
+    width: 26px;
+    font-weight: 600;
+    color: #6c757d;
+}
+
+.o_seat {
+    display: inline-block;
+    width: 34px;
+    height: 34px;
+    margin: 4px 3px;
+    line-height: 31px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1.5px solid;
+    border-radius: 7px 7px 4px 4px;
+    background: #fff;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.12s, color 0.12s;
+
+    &.o_tier_normal { color: $c-normal; border-color: $c-normal; }
+    &.o_tier_gold { color: $c-gold; border-color: $c-gold; }
+    &.o_tier_platinum { color: $c-platinum; border-color: $c-platinum; }
+
+    &.o_seat_aisle { margin-right: 28px; }
+
+    &.o_seat_booked {
+        background: #e3e6ea;
+        border-color: #e3e6ea;
+        color: #adb5bd;
+        cursor: not-allowed;
+    }
+
+    &.o_seat_selected {
+        background: $c-selected;
+        border-color: $c-selected;
+        color: #fff;
+    }
+}
+
+.o_seat_picker:not(.o_seat_picker_readonly) {
+    .o_seat:not(.o_seat_booked):not(.o_seat_selected):hover {
+        color: #fff;
+        &.o_tier_normal { background: $c-normal; }
+        &.o_tier_gold { background: $c-gold; }
+        &.o_tier_platinum { background: $c-platinum; }
+    }
+}
+
+.o_seat_picker_readonly .o_seat {
+    cursor: default;
+}
+
+.o_seat_legend {
+    margin-top: 22px;
+    font-size: 12px;
+    color: #6c757d;
+    .o_seat_mini {
+        width: 16px;
+        height: 16px;
+        margin: 0 3px 0 12px;
+        vertical-align: middle;
+        cursor: default;
+        border-radius: 4px;
+    }
+}
+
+.o_seat_bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding: 12px 18px;
+    border: 1px solid #e3e6ea;
+    border-radius: 10px;
+    background: #f8f9fa;
+    text-align: left;
+    position: sticky;
+    bottom: 0;
+}
+
+.o_seat_bar_total {
+    font-size: 22px;
+    font-weight: 700;
+    color: $c-selected;
+}
+
+.o_seat_chip {
+    display: inline-block;
+    margin: 4px 6px 0 0;
+    padding: 1px 8px;
+    font-size: 12px;
+    border-radius: 10px;
+    border: 1px solid;
+    text-transform: capitalize;
+    &.o_tier_normal { color: $c-normal; }
+    &.o_tier_gold { color: $c-gold; }
+    &.o_tier_platinum { color: $c-platinum; }
+}

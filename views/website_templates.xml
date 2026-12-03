@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ===================== Movie list ===================== -->
+    <template id="movies_list" name="Movies">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="container py-4">
+                    <h2 class="mb-4">Now Showing</h2>
+                    <div class="row g-4">
+                        <t t-foreach="items" t-as="item">
+                            <div class="col-6 col-md-4 col-lg-3">
+                                <a t-attf-href="/movies/{{ item['movie'].id }}"
+                                   class="text-decoration-none text-reset">
+                                    <div class="card h-100 mtb_movie_card">
+                                        <img class="card-img-top mtb_poster"
+                                             t-att-src="item['poster']"
+                                             t-att-alt="item['movie'].name"/>
+                                        <div class="card-body">
+                                            <h5 class="card-title mb-1" t-out="item['movie'].name"/>
+                                            <div class="text-muted small">
+                                                <t t-out="item['movie'].genre"/>
+                                                <t t-if="item['duration']"> · <t t-out="item['duration']"/></t>
+                                            </div>
+                                            <div class="mt-2">
+                                                <span t-if="item['show_count']" class="badge text-bg-success">Book tickets</span>
+                                                <span t-else="" class="badge text-bg-secondary">No shows yet</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ===================== Movie detail: theater + show time ===================== -->
+    <template id="movie_detail" name="Movie Detail">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="container py-4">
+                    <a href="/movies" class="small">&#8592; All movies</a>
+                    <div class="row mt-3 mb-4">
+                        <div class="col-md-3 mb-3">
+                            <img class="img-fluid rounded mtb_poster" t-att-src="poster"
+                                 t-att-alt="movie.name"/>
+                        </div>
+                        <div class="col-md-9">
+                            <h2 t-out="movie.name"/>
+                            <p class="text-muted">
+                                <t t-out="movie.genre"/>
+                                <t t-if="duration"> · <t t-out="duration"/></t>
+                            </p>
+                            <p t-if="movie.release_date">Release: <t t-out="movie.release_date"/></p>
+                        </div>
+                    </div>
+
+                    <h4 class="mb-3">Choose theater and show time</h4>
+                    <div t-if="not blocks" class="alert alert-info">
+                        No upcoming shows for this movie yet.
+                    </div>
+                    <t t-foreach="blocks" t-as="block">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <img class="me-3 rounded mtb_theater_img" t-att-src="block['image']"
+                                         t-att-alt="block['theater'].name"/>
+                                    <div>
+                                        <h5 class="mb-0" t-out="block['theater'].name"/>
+                                        <div class="text-muted small" t-out="block['theater'].location"/>
+                                    </div>
+                                </div>
+                                <t t-foreach="block['days']" t-as="day">
+                                    <div class="fw-bold small text-muted mb-1" t-out="day[0]"/>
+                                    <div class="mb-3">
+                                        <t t-foreach="day[1]" t-as="item">
+                                            <a t-if="item['available'] &gt; 0"
+                                               t-attf-href="/movies/show/{{ item['show'].id }}"
+                                               class="btn btn-outline-success me-2 mb-2 mtb_time_btn">
+                                                <t t-out="item['time']"/>
+                                                <small class="d-block"><t t-out="item['available']"/> left</small>
+                                            </a>
+                                            <span t-else="" class="btn btn-outline-secondary disabled me-2 mb-2 mtb_time_btn">
+                                                <t t-out="item['time']"/>
+                                                <small class="d-block">Sold out</small>
+                                            </span>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ===================== Seat selection ===================== -->
+    <template id="show_seats" name="Select Seats">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="container py-4">
+                    <a t-attf-href="/movies/{{ movie.id }}" class="small">&#8592; Change show</a>
+                    <h3 class="mt-2 mb-0" t-out="movie.name"/>
+                    <p class="text-muted">
+                        <t t-out="theater.name"/> · <t t-out="when"/>
+                    </p>
+
+                    <div t-if="error" class="alert alert-danger" t-out="error"/>
+
+                    <div id="mtb_seatmap" class="mtb_seatmap" t-att-data-max="max_seats">
+                        <div class="mtb_stage">
+                            <div class="mtb_screen"/>
+                            <div class="mtb_screen_text">All eyes this way please!</div>
+                        </div>
+                        <t t-foreach="layout['rows']" t-as="row">
+                            <div t-if="row['first_of_tier']"
+                                 t-attf-class="mtb_tier_title mtb_tier_{{ row['tier'] }}">
+                                ₹<t t-out="prices_txt[row['tier']]"/>
+                                &#160;<t t-out="row['tier'].upper()"/>
+                            </div>
+                            <div class="mtb_row">
+                                <span class="mtb_row_letter" t-out="row['letter']"/>
+                                <t t-foreach="row['seats']" t-as="seat">
+                                    <span t-attf-class="mtb_seat mtb_tier_{{ row['tier'] }} {{ 'mtb_seat_aisle' if seat['aisle'] else '' }} {{ 'mtb_seat_booked' if seat['label'] in layout['booked'] else '' }}"
+                                          t-att-data-label="seat['label']"
+                                          t-att-data-price="layout['prices'][row['tier']]"
+                                          t-att-title="seat['label']"
+                                          t-out="seat['number']"/>
+                                </t>
+                            </div>
+                        </t>
+                        <div class="mtb_legend">
+                            <span class="mtb_seat mtb_mini mtb_tier_normal"/> Normal
+                            <span class="mtb_seat mtb_mini mtb_tier_gold"/> Gold
+                            <span class="mtb_seat mtb_mini mtb_tier_platinum"/> Platinum
+                            <span class="mtb_seat mtb_mini mtb_seat_booked"/> Booked
+                            <span class="mtb_seat mtb_mini mtb_seat_selected"/> Selected
+                        </div>
+                    </div>
+
+                    <form action="/movies/book" method="post" class="mt-4 mtb_form">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="show_id" t-att-value="show.id"/>
+                        <input type="hidden" name="seats" id="mtb_seats"/>
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label">Your name</label>
+                                <input type="text" name="name" class="form-control" required="required"
+                                       t-att-value="name"/>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" name="phone" class="form-control" required="required"
+                                       t-att-value="phone"/>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-control" required="required"
+                                       t-att-value="email"/>
+                            </div>
+                        </div>
+                        <div class="mtb_bar mt-4">
+                            <div id="mtb_selected_info">Click on a seat to select it</div>
+                            <div class="d-flex align-items-center">
+                                <span id="mtb_total" class="mtb_total me-3"/>
+                                <button type="submit" id="mtb_submit" class="btn btn-success btn-lg" disabled="disabled">
+                                    Continue
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ===================== Confirmation ===================== -->
+    <template id="booking_confirmation" name="Booking Confirmed">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="container py-5" style="max-width: 720px;">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3 class="text-success mb-1">Booking confirmed</h3>
+                            <p class="text-muted">Reference: <b t-out="booking.name"/></p>
+                            <div class="d-flex">
+                                <img class="me-3 rounded mtb_poster" style="width:110px;"
+                                     t-att-src="poster" t-att-alt="booking.movie_id.name"/>
+                                <div>
+                                    <h5 t-out="booking.movie_id.name"/>
+                                    <div><t t-out="booking.theater_id.name"/>, <t t-out="booking.theater_id.location"/></div>
+                                    <div t-out="when"/>
+                                    <div class="mt-2">Seats: <b t-out="booking.seat_numbers"/></div>
+                                    <div>Total: <b>₹<t t-out="'%g' % booking.total_amount"/></b></div>
+                                </div>
+                            </div>
+                            <div class="alert alert-info mt-3 mb-0">
+                                Please pay at the counter and show this reference.
+                            </div>
+                        </div>
+                    </div>
+                    <a href="/movies" class="btn btn-outline-secondary mt-3">Back to movies</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Website menu -->
+    <record id="website_menu_movies" model="website.menu">
+        <field name="name">Movies</field>
+        <field name="url">/movies</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">25</field>
+    </record>
+</odoo>

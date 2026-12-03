@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_booking_form_payment" model="ir.ui.view">
+        <field name="name">movie.booking.form.payment</field>
+        <field name="model">movie.booking</field>
+        <field name="inherit_id" ref="view_booking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='booking_date']" position="after">
+                <field name="payment_state"/>
+                <field name="payment_method"/>
+                <field name="payment_ref"/>
+                <field name="paid_date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_booking_tree_payment" model="ir.ui.view">
+        <field name="name">movie.booking.tree.payment</field>
+        <field name="model">movie.booking</field>
+        <field name="inherit_id" ref="view_booking_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="payment_state"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

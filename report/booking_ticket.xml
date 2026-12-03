@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_booking_ticket" model="ir.actions.report">
+        <field name="name">Movie Ticket</field>
+        <field name="model">movie.booking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">movie_ticket_booking.report_booking_ticket</field>
+        <field name="report_file">movie_ticket_booking.report_booking_ticket</field>
+        <field name="print_report_name">'Ticket-%s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_movie_booking"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_booking_ticket">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="mb-3">Movie Ticket</h2>
+                        <div style="border: 2px dashed #999; padding: 22px; border-radius: 10px;">
+                            <table style="width: 100%;">
+                                <tr>
+                                    <td style="width: 125px; vertical-align: top;">
+                                        <div style="width: 110px;">
+                                            <span t-field="o.movie_id.image_256"
+                                                  t-options='{"widget": "image", "class": "img-fluid"}'/>
+                                        </div>
+                                    </td>
+                                    <td style="vertical-align: top; padding-left: 16px;">
+                                        <h3 t-out="o.movie_id.name"/>
+                                        <div><b t-out="o.theater_id.name"/>, <t t-out="o.theater_id.location"/></div>
+                                        <div t-out="o.show_time_text"/>
+                                        <div style="margin-top: 14px; font-size: 18px;">
+                                            Seats: <b t-out="o.seat_numbers"/>
+                                        </div>
+                                        <div style="margin-top: 6px;">
+                                            Total: <b>₹<t t-out="'%g' % o.total_amount"/></b>
+                                        </div>
+                                        <div t-if="o.payment_state == 'paid'" style="margin-top: 6px;">
+                                            Paid via <span t-field="o.payment_method"/>
+                                            · Ref <t t-out="o.payment_ref"/>
+                                        </div>
+                                        <div t-else="" style="margin-top: 6px;">Payment: pay at the counter</div>
+                                    </td>
+                                    <td style="width: 160px; text-align: center; vertical-align: top;">
+                                        <img t-att-src="'/report/barcode/?barcode_type=QR&amp;value=' + o.name.replace('/', '%2F') + '&amp;width=130&amp;height=130'"
+                                             style="width: 130px; height: 130px;" alt="QR"/>
+                                        <div style="margin-top: 6px;"><b t-out="o.name"/></div>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p class="text-muted" style="margin-top: 14px; font-size: 12px;">
+                            Please show this ticket (or the QR code) at the entrance.
+                            This is a demo ticket.
+                        </p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

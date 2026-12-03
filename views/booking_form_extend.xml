@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_booking_form_extend" model="ir.ui.view">
+        <field name="name">movie.booking.form.extend</field>
+        <field name="model">movie.booking</field>
+        <field name="inherit_id" ref="view_booking_form"/>
+        <field name="arch" type="xml">
+            <field name="show_id" position="replace">
+                <field name="available_theater_ids" invisible="1"/>
+                <field name="available_show_ids" invisible="1"/>
+                <field name="movie_id" readonly="state != 'draft'"
+                       options="{'no_create': True, 'no_open': True}"/>
+                <field name="theater_id" readonly="state != 'draft'"
+                       domain="[('id', 'in', available_theater_ids)]"
+                       options="{'no_create': True, 'no_open': True}"/>
+                <field name="show_id" string="Show Time" readonly="state != 'draft'"
+                       domain="[('id', 'in', available_show_ids)]"
+                       options="{'no_create': True, 'no_open': True}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

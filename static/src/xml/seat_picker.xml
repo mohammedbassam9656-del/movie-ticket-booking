@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="movie_ticket_booking.SeatPicker">
+        <div t-attf-class="o_seat_picker {{ props.readonly ? 'o_seat_picker_readonly' : '' }}">
+            <t t-if="!state.rows.length">
+<div class="text-muted" t-esc="state.message"/>            </t>
+            <t t-else="">
+                <div class="o_seat_stage">
+                    <div class="o_seat_screen"/>
+                    <div class="o_seat_screen_text">All eyes this way please!</div>
+                </div>
+
+                <t t-foreach="state.rows" t-as="row" t-key="row.letter">
+                    <div t-if="row.first_of_tier"
+                         t-attf-class="o_seat_tier_title o_tier_{{ row.tier }}">
+                        ₹<t t-esc="state.prices[row.tier]"/> &#160;<t t-esc="row.tier.toUpperCase()"/>
+                    </div>
+                    <div class="o_seat_row">
+                        <span class="o_seat_row_letter" t-esc="row.letter"/>
+                        <t t-foreach="row.seats" t-as="seat" t-key="seat.label">
+                            <span t-attf-class="o_seat o_tier_{{ row.tier }} {{ seat.aisle ? 'o_seat_aisle' : '' }} {{ this.isBooked(seat.label) ? 'o_seat_booked' : '' }} {{ this.isSelected(seat.label) ? 'o_seat_selected' : '' }}"
+                                  t-att-title="seat.label"
+                                  t-on-click="() => this.toggle(seat.label)"
+                                  t-esc="seat.number"/>
+                        </t>
+                    </div>
+                </t>
+
+                <div class="o_seat_legend">
+                    <span class="o_seat o_seat_mini o_tier_normal"/> Normal
+                    <span class="o_seat o_seat_mini o_tier_gold"/> Gold
+                    <span class="o_seat o_seat_mini o_tier_platinum"/> Platinum
+                    <span class="o_seat o_seat_mini o_seat_booked"/> Booked
+                    <span class="o_seat o_seat_mini o_seat_selected"/> Selected
+                </div>
+
+                <div t-if="!props.readonly" class="o_seat_bar">
+                    <t t-if="this.selected.length">
+                        <div class="o_seat_bar_info">
+                            <div>
+                                <b t-esc="this.selected.length"/> seat(s):
+                                <span t-esc="this.selected.join(', ')"/>
+                            </div>
+                            <div>
+                                <t t-foreach="this.breakdown" t-as="item" t-key="item.tier">
+                                    <span t-attf-class="o_seat_chip o_tier_{{ item.tier }}">
+                                        <t t-esc="item.count"/> × <t t-esc="item.tier"/> = ₹<t t-esc="item.amount"/>
+                                    </span>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="o_seat_bar_total">₹<t t-esc="this.total"/></div>
+                    </t>
+                    <t t-else="">
+                        <span class="text-muted">Click on a seat to select it</span>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

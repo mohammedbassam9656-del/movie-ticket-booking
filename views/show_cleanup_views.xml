@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_show_search_cleanup" model="ir.ui.view">
+        <field name="name">movie.show.search.cleanup</field>
+        <field name="model">movie.show</field>
+        <field name="inherit_id" ref="view_show_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='theater_id']" position="after">
+                <filter name="archived_shows" string="Past shows (archived)"
+                        domain="[('active', '=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

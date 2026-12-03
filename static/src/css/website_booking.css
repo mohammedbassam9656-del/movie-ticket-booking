@@ -1,0 +1,59 @@
+.mtb_poster { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.mtb_theater_img { width: 64px; height: 64px; object-fit: cover; }
+.mtb_movie_card { transition: transform .15s, box-shadow .15s; }
+.mtb_movie_card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+.mtb_time_btn { min-width: 96px; line-height: 1.2; }
+
+.mtb_seatmap { text-align: center; overflow-x: auto; padding: 20px 10px 10px; }
+.mtb_stage { margin: 0 auto 30px; width: 65%; max-width: 560px; }
+.mtb_screen {
+    height: 42px; border-top: 5px solid #8fa8c4;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: linear-gradient(to bottom, rgba(143,168,196,.35), transparent);
+}
+.mtb_screen_text { margin-top: 4px; font-size: 11px; letter-spacing: 1px; color: #8a94a0; }
+
+.mtb_tier_title {
+    margin: 22px 0 6px; padding-top: 6px; font-weight: 600; font-size: 13px;
+    letter-spacing: 1px; border-top: 1px solid #e3e6ea;
+}
+.mtb_tier_title.mtb_tier_normal { color: #2b7de9; }
+.mtb_tier_title.mtb_tier_gold { color: #d4a017; }
+.mtb_tier_title.mtb_tier_platinum { color: #7b3fb5; }
+
+.mtb_row { white-space: nowrap; }
+.mtb_row_letter { display: inline-block; width: 26px; font-weight: 600; color: #6c757d; }
+
+.mtb_seat {
+    display: inline-block; width: 34px; height: 34px; margin: 4px 3px;
+    line-height: 31px; font-size: 12px; font-weight: 600; text-align: center;
+    border: 1.5px solid; border-radius: 7px 7px 4px 4px; background: #fff;
+    cursor: pointer; user-select: none; transition: background .12s, color .12s;
+}
+.mtb_seat.mtb_tier_normal { color: #2b7de9; border-color: #2b7de9; }
+.mtb_seat.mtb_tier_gold { color: #d4a017; border-color: #d4a017; }
+.mtb_seat.mtb_tier_platinum { color: #7b3fb5; border-color: #7b3fb5; }
+.mtb_seat.mtb_seat_aisle { margin-right: 28px; }
+
+.mtb_seat:not(.mtb_seat_booked):not(.mtb_seat_selected):hover { color: #fff; }
+.mtb_seat.mtb_tier_normal:not(.mtb_seat_booked):not(.mtb_seat_selected):hover { background: #2b7de9; }
+.mtb_seat.mtb_tier_gold:not(.mtb_seat_booked):not(.mtb_seat_selected):hover { background: #d4a017; }
+.mtb_seat.mtb_tier_platinum:not(.mtb_seat_booked):not(.mtb_seat_selected):hover { background: #7b3fb5; }
+
+.mtb_seat.mtb_seat_booked {
+    background: #e3e6ea; border-color: #e3e6ea; color: #adb5bd; cursor: not-allowed;
+}
+.mtb_seat.mtb_seat_selected { background: #1ea83c; border-color: #1ea83c; color: #fff; }
+
+.mtb_legend { margin-top: 22px; font-size: 12px; color: #6c757d; }
+.mtb_legend .mtb_mini {
+    width: 16px; height: 16px; margin: 0 3px 0 12px; vertical-align: middle;
+    cursor: default; border-radius: 4px;
+}
+
+.mtb_bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 18px; border: 1px solid #e3e6ea; border-radius: 10px;
+    background: #f8f9fa; position: sticky; bottom: 0; z-index: 5;
+}
+.mtb_total { font-size: 22px; font-weight: 700; color: #1ea83c; }

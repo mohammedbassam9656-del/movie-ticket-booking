@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_show_kanban" model="ir.ui.view">
+        <field name="name">movie.show.kanban</field>
+        <field name="model">movie.show</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="id"/>
+                <field name="movie_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="d-flex">
+                                <img class="me-3"
+                                     t-att-src="kanban_image('movie.movie', 'image_256', record.movie_id.raw_value)"
+                                     alt="Poster"
+                                     style="width: 90px; height: 120px; object-fit: cover;"/>
+                                <div>
+                                    <strong class="fs-5"><field name="movie_id"/></strong>
+                                    <div><i class="fa fa-building-o me-1"/><field name="theater_id"/></div>
+                                    <div><i class="fa fa-clock-o me-1"/><field name="show_time"/></div>
+                                    <div>
+                                        Rates: <field name="normal_price"/> /
+                                        <field name="gold_price"/> /
+                                        <field name="platinum_price"/>
+                                    </div>
+                                    <div>Seats left: <field name="available_seats"/> / <field name="capacity"/></div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_show_tree" model="ir.ui.view">
+        <field name="name">movie.show.tree</field>
+        <field name="model">movie.show</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="movie_id"/>
+                <field name="theater_id"/>
+                <field name="show_time"/>
+                <field name="normal_price"/>
+                <field name="gold_price"/>
+                <field name="platinum_price"/>
+                <field name="capacity"/>
+                <field name="booked_seats"/>
+                <field name="available_seats"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_show_form" model="ir.ui.view">
+        <field name="name">movie.show.form</field>
+        <field name="model">movie.show</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="movie_id"/>
+                            <field name="theater_id"/>
+                            <field name="show_time"/>
+                        </group>
+                        <group>
+                            <field name="normal_price"/>
+                            <field name="gold_price"/>
+                            <field name="platinum_price"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="capacity"/>
+                        <field name="booked_seats"/>
+                        <field name="available_seats"/>
+                    </group>
+                    <separator string="Seat Map"/>
+<field name="seat_preview" widget="seat_picker" nolabel="1" readonly="1"/>                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_show_search" model="ir.ui.view">
+        <field name="name">movie.show.search</field>
+        <field name="model">movie.show</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="movie_id"/>
+                <field name="theater_id"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_movie" string="Movie" context="{'group_by': 'movie_id'}"/>
+                    <filter name="group_theater" string="Theater" context="{'group_by': 'theater_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_show" model="ir.actions.act_window">
+        <field name="name">Show Timings</field>
+        <field name="res_model">movie.show</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+</odoo>

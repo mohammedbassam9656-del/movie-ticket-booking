@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_movie_movie,movie.movie,model_movie_movie,base.group_user,1,1,1,1
+access_movie_theater,movie.theater,model_movie_theater,base.group_user,1,1,1,1
+access_movie_show,movie.show,model_movie_show,base.group_user,1,1,1,1
+access_movie_booking,movie.booking,model_movie_booking,base.group_user,1,1,1,1

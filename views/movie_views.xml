@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_movie_kanban" model="ir.ui.view">
+        <field name="name">movie.movie.kanban</field>
+        <field name="model">movie.movie</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="d-flex">
+                                <img class="me-3"
+                                     t-att-src="kanban_image('movie.movie', 'image_256', record.id.raw_value)"
+                                     alt="Poster"
+                                     style="width: 110px; height: 150px; object-fit: cover;"/>
+                                <div>
+                                    <strong class="fs-5"><field name="name"/></strong>
+                                    <div><field name="genre"/></div>
+                                    <div>
+                                        Duration:
+                                        <field name="duration" widget="float_time"/> hrs
+                                    </div>
+                                    <div>Release: <field name="release_date"/></div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_movie_tree" model="ir.ui.view">
+        <field name="name">movie.movie.tree</field>
+        <field name="model">movie.movie</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="genre"/>
+                <field name="duration" widget="float_time"/>
+                <field name="release_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_movie_form" model="ir.ui.view">
+        <field name="name">movie.movie.form</field>
+        <field name="model">movie.movie</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="image_1920" widget="image" class="oe_avatar"
+                           options="{'preview_image': 'image_128'}"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="genre"/>
+                        <field name="duration" widget="float_time"/>
+                        <field name="release_date"/>
+                    </group>
+                    <separator string="Choose Theater and Show Time"/>
+                    <field name="upcoming_show_ids" nolabel="1" readonly="1">
+                        <tree create="0" delete="0">
+                            <field name="theater_id"/>
+                            <field name="show_time"/>
+                            <field name="normal_price"/>
+                            <field name="gold_price"/>
+                            <field name="platinum_price"/>
+                            <field name="available_seats"/>
+                            <button name="action_book" type="object"
+                                    string="Book Seats" icon="fa-ticket"
+                                    class="btn btn-primary"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_movie" model="ir.actions.act_window">
+        <field name="name">Movies</field>
+        <field name="res_model">movie.movie</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_booking_form_ticket" model="ir.ui.view">
+        <field name="name">movie.booking.form.ticket</field>
+        <field name="model">movie.booking</field>
+        <field name="inherit_id" ref="view_booking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_cancel']" position="before">
+                <button name="action_send_ticket" type="object" string="Send Ticket Email"
+                        invisible="state != 'confirmed'"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

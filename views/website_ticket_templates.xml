@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="booking_confirmation_ticket"
+              inherit_id="movie_ticket_booking.booking_confirmation">
+        <xpath expr="//a[@href='/movies']" position="before">
+            <a t-attf-href="/movies/booking/{{ booking.id }}/ticket" class="btn btn-success mt-3 me-2">
+                <i class="fa fa-download me-1"/> Download ticket (PDF)
+            </a>
+        </xpath>
+    </template>
+</odoo>

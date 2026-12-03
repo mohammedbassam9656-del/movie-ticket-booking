@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_showtimes_pdf" model="ir.actions.report">
+        <field name="name">Showtimes</field>
+        <field name="model">movie.show</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">movie_ticket_booking.report_showtimes</field>
+        <field name="report_file">movie_ticket_booking.report_showtimes</field>
+        <field name="binding_model_id" ref="model_movie_show"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_showtimes">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Movies and Showtimes</h2>
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Movie</th>
+                                <th>Theater</th>
+                                <th>Show Time</th>
+                                <th class="text-end">Normal</th>
+                                <th class="text-end">Gold</th>
+                                <th class="text-end">Platinum</th>
+                                <th class="text-end">Seats Left</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs.sorted(key=lambda s: (s.movie_id.name or '', s.show_time))" t-as="s">
+                                <tr>
+                                    <td><span t-field="s.movie_id"/></td>
+                                    <td><span t-field="s.theater_id"/></td>
+                                    <td><span t-field="s.show_time"/></td>
+                                    <td class="text-end"><span t-field="s.normal_price"/></td>
+                                    <td class="text-end"><span t-field="s.gold_price"/></td>
+                                    <td class="text-end"><span t-field="s.platinum_price"/></td>
+                                    <td class="text-end"><span t-field="s.available_seats"/></td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
