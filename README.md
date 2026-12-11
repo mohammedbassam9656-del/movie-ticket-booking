@@ -3,7 +3,7 @@
 A custom Odoo 17 module for booking movie tickets, with a BookMyShow-style seat map,
 a public booking website, seat holds, demo payment, ticket PDFs and confirmation emails.
 
-**▶ Demo video:** [paste your YouTube link here]
+**▶ Demo video:** [https://youtu.be/LpJs9j5hY1k]
 
 ![Seat selection](docs/01-seat-map.png)
 
