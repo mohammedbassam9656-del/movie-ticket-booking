@@ -92,6 +92,6 @@ movie_ticket_booking/
 ```
 
 ## Author
-[Your Name] · [GitHub profile link]
+Mohammed Bassam  · [mohammedbassam9656-del]
 
 License: LGPL-3
