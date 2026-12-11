@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_generate_demo_shows" model="ir.actions.server">
+        <field name="name">Generate Demo Shows</field>
+        <field name="model_id" ref="model_movie_show"/>
+        <field name="state">code</field>
+        <field name="code">action = model.generate_demo_shows()</field>
+    </record>
+
+    <menuitem id="menu_generate_demo_shows" name="Generate Demo Shows"
+              parent="menu_movie_root" action="action_generate_demo_shows"
+              sequence="90" groups="base.group_system"/>
+</odoo>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_cinema_kanban" model="ir.ui.view">
+        <field name="name">movie.cinema.kanban</field>
+        <field name="model">movie.cinema</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="d-flex">
+                                <img class="me-3"
+                                     t-att-src="kanban_image('movie.cinema', 'image_256', record.id.raw_value)"
+                                     alt="Cinema"
+                                     style="width: 110px; height: 110px; object-fit: cover;"/>
+                                <div>
+                                    <strong class="fs-5"><field name="name"/></strong>
+                                    <div><i class="fa fa-map-marker me-1"/><field name="location"/></div>
+                                    <div><field name="screen_count"/> screen(s)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_cinema_tree" model="ir.ui.view">
+        <field name="name">movie.cinema.tree</field>
+        <field name="model">movie.cinema</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="location"/>
+                <field name="screen_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_cinema_form" model="ir.ui.view">
+        <field name="name">movie.cinema.form</field>
+        <field name="model">movie.cinema</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="image_1920" widget="image" class="oe_avatar"
+                           options="{'preview_image': 'image_128'}"/>
+                    <group>
+                        <field name="name"/>
+                        <field name="location"/>
+                    </group>
+                    <separator string="Screens (each screen has its own seat layout)"/>
+                    <field name="theater_ids" nolabel="1">
+                        <tree editable="bottom">
+                            <field name="screen_name"/>
+                            <field name="seats_per_row"/>
+                            <field name="normal_rows"/>
+                            <field name="gold_rows"/>
+                            <field name="platinum_rows"/>
+                            <field name="capacity"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cinema" model="ir.actions.act_window">
+        <field name="name">Cinemas</field>
+        <field name="res_model">movie.cinema</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <!-- Screen (theater) form: show cinema + screen name -->
+    <record id="view_theater_form_cinema" model="ir.ui.view">
+        <field name="name">movie.theater.form.cinema</field>
+        <field name="model">movie.theater</field>
+        <field name="inherit_id" ref="view_theater_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="cinema_id"/>
+                <field name="screen_name" invisible="not cinema_id"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="readonly">cinema_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='location']" position="attributes">
+                <attribute name="readonly">cinema_id</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Menus: new Cinemas menu, old Theaters menu becomes Screens -->
+    <record id="action_theater" model="ir.actions.act_window">
+        <field name="name">Screens</field>
+    </record>
+    <record id="menu_theaters" model="ir.ui.menu">
+        <field name="name">Screens</field>
+    </record>
+    <menuitem id="menu_cinemas" name="Cinemas" parent="menu_movie_root"
+              action="action_cinema" sequence="15"/>
+</odoo>

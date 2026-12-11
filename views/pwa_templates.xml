@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="pwa_head" inherit_id="website.layout" name="Movie Booking PWA head">
+        <xpath expr="//head" position="inside">
+            <t t-if="request and request.httprequest.path.startswith('/movies')">
+                <link rel="manifest" href="/movies/manifest.webmanifest"/>
+                <meta name="theme-color" content="#1e1b4b"/>
+                <meta name="mobile-web-app-capable" content="yes"/>
+                <meta name="apple-mobile-web-app-capable" content="yes"/>
+                <meta name="apple-mobile-web-app-title" content="Movies"/>
+                <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+                <link rel="apple-touch-icon" href="/movie_ticket_booking/static/pwa/apple-touch-icon.png"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>

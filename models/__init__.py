@@ -9,3 +9,6 @@ from . import show_cleanup
 from . import seat_hold
 from . import demo_payment
 from . import booking_mail
+from . import demo_data
+from . import cinema
+from . import screen_extension

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="movie_detail_screens" name="Movie Detail (cinemas and screens)">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure">
+                <div class="container py-4">
+                    <a href="/movies" class="small">&#8592; All movies</a>
+                    <div class="row mt-3 mb-4">
+                        <div class="col-md-3 mb-3">
+                            <img class="img-fluid rounded mtb_poster" t-att-src="poster"
+                                 t-att-alt="movie.name"/>
+                        </div>
+                        <div class="col-md-9">
+                            <h2 t-out="movie.name"/>
+                            <p class="text-muted">
+                                <t t-out="movie.genre"/>
+                                <t t-if="duration"> · <t t-out="duration"/></t>
+                            </p>
+                            <p t-if="movie.release_date">Release: <t t-out="movie.release_date"/></p>
+                        </div>
+                    </div>
+
+                    <h4 class="mb-3">Choose cinema and show time</h4>
+                    <div t-if="not blocks" class="alert alert-info">
+                        No upcoming shows for this movie yet.
+                    </div>
+                    <t t-foreach="blocks" t-as="block">
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <img class="me-3 rounded mtb_theater_img" t-att-src="block['image']"
+                                         t-att-alt="block['name']"/>
+                                    <div>
+                                        <h5 class="mb-0" t-out="block['name']"/>
+                                        <div class="text-muted small" t-out="block['location']"/>
+                                    </div>
+                                </div>
+                                <t t-foreach="block['days']" t-as="day">
+                                    <div class="fw-bold small text-muted mb-1" t-out="day[0]"/>
+                                    <div class="mb-3">
+                                        <t t-foreach="day[1]" t-as="item">
+                                            <a t-if="item['available'] &gt; 0"
+                                               t-attf-href="/movies/show/{{ item['show'].id }}"
+                                               class="btn btn-outline-success me-2 mb-2 mtb_time_btn">
+                                                <t t-out="item['time']"/>
+                                                <small t-if="item['screen']" class="d-block text-uppercase"
+                                                       style="font-size: 10px; letter-spacing: .5px;"
+                                                       t-out="item['screen']"/>
+                                                <small class="d-block"><t t-out="item['available']"/> left</small>
+                                            </a>
+                                            <span t-else="" class="btn btn-outline-secondary disabled me-2 mb-2 mtb_time_btn">
+                                                <t t-out="item['time']"/>
+                                                <small t-if="item['screen']" class="d-block text-uppercase"
+                                                       style="font-size: 10px; letter-spacing: .5px;"
+                                                       t-out="item['screen']"/>
+                                                <small class="d-block">Sold out</small>
+                                            </span>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

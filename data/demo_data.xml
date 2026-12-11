@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Cinemas -->
+        <record id="demo_cinema_1" model="movie.cinema">
+            <field name="name">Galaxy Multiplex</field>
+            <field name="location">Kochi</field>
+            <field name="image_1920" type="base64" file="movie_ticket_booking/static/demo/theater_1.png"/>
+        </record>
+        <record id="demo_cinema_2" model="movie.cinema">
+            <field name="name">Star Cinemas</field>
+            <field name="location">Kozhikode</field>
+            <field name="image_1920" type="base64" file="movie_ticket_booking/static/demo/theater_2.png"/>
+        </record>
+        <record id="demo_cinema_3" model="movie.cinema">
+            <field name="name">Royal Theatre</field>
+            <field name="location">Thrissur</field>
+            <field name="image_1920" type="base64" file="movie_ticket_booking/static/demo/theater_3.png"/>
+        </record>
+
+        <!-- Screens of Galaxy Multiplex -->
+        <record id="demo_screen_1_1" model="movie.theater">
+            <field name="cinema_id" ref="demo_cinema_1"/>
+            <field name="screen_name">Screen 1</field>
+            <field name="seats_per_row">12</field>
+            <field name="normal_rows">4</field>
+            <field name="gold_rows">3</field>
+            <field name="platinum_rows">2</field>
+        </record>
+        <record id="demo_screen_1_2" model="movie.theater">
+            <field name="cinema_id" ref="demo_cinema_1"/>
+            <field name="screen_name">Screen 2</field>
+            <field name="seats_per_row">10</field>
+            <field name="normal_rows">3</field>
+            <field name="gold_rows">3</field>
+            <field name="platinum_rows">2</field>
+        </record>
+        <record id="demo_screen_1_3" model="movie.theater">
+            <field name="cinema_id" ref="demo_cinema_1"/>
+            <field name="screen_name">Screen 3</field>
+            <field name="seats_per_row">8</field>
+            <field name="normal_rows">3</field>
+            <field name="gold_rows">2</field>
+            <field name="platinum_rows">1</field>
+        </record>
+
+        <!-- Screens of Star Cinemas -->
+        <record id="demo_screen_2_1" model="movie.theater">
+            <field name="cinema_id" ref="demo_cinema_2"/>
+            <field name="screen_name">Screen 1</field>
+            <field name="seats_per_row">10</field>
+            <field name="normal_rows">3</field>
+            <field name="gold_rows">3</field>
+            <field name="platinum_rows">2</field>
+        </record>
+        <record id="demo_screen_2_2" model="movie.theater">
+            <field name="cinema_id" ref="demo_cinema_2"/>
+            <field name="screen_name">Screen 2</field>
+            <field name="seats_per_row">10</field>
+            <field name="normal_rows">3</field>
+            <field name="gold_rows">3</field>
+            <field name="platinum_rows">2</field>
+        </record>
+        <record id="demo_screen_2_3" model="movie.theater">
+            <field name="cinema_id" ref="demo_cinema_2"/>
+            <field name="screen_name">Screen 3</field>
+            <field name="seats_per_row">8</field>
+            <field name="normal_rows">3</field>
+            <field name="gold_rows">2</field>
+            <field name="platinum_rows">1</field>
+        </record>
+
+        <!-- Screens of Royal Theatre -->
+        <record id="demo_screen_3_1" model="movie.theater">
+            <field name="cinema_id" ref="demo_cinema_3"/>
+            <field name="screen_name">Screen 1</field>
+            <field name="seats_per_row">8</field>
+            <field name="normal_rows">3</field>
+            <field name="gold_rows">2</field>
+            <field name="platinum_rows">2</field>
+        </record>
+        <record id="demo_screen_3_2" model="movie.theater">
+            <field name="cinema_id" ref="demo_cinema_3"/>
+            <field name="screen_name">Screen 2</field>
+            <field name="seats_per_row">10</field>
+            <field name="normal_rows">3</field>
+            <field name="gold_rows">3</field>
+            <field name="platinum_rows">2</field>
+        </record>
+        <record id="demo_screen_3_3" model="movie.theater">
+            <field name="cinema_id" ref="demo_cinema_3"/>
+            <field name="screen_name">Screen 3</field>
+            <field name="seats_per_row">8</field>
+            <field name="normal_rows">3</field>
+            <field name="gold_rows">2</field>
+            <field name="platinum_rows">1</field>
+        </record>
+
+        <!-- Movies -->
+        <record id="demo_movie_1" model="movie.movie">
+            <field name="name">Midnight Express</field>
+            <field name="genre">Thriller</field>
+            <field name="duration">2.25</field>
+            <field name="release_date">2026-11-01</field>
+            <field name="image_1920" type="base64" file="movie_ticket_booking/static/demo/poster_1.png"/>
+        </record>
+        <record id="demo_movie_2" model="movie.movie">
+            <field name="name">Kerala Diaries</field>
+            <field name="genre">Drama</field>
+            <field name="duration">2.5</field>
+            <field name="release_date">2026-11-05</field>
+            <field name="image_1920" type="base64" file="movie_ticket_booking/static/demo/poster_2.png"/>
+        </record>
+        <record id="demo_movie_3" model="movie.movie">
+            <field name="name">Blue Horizon</field>
+            <field name="genre">Sci-Fi</field>
+            <field name="duration">2.75</field>
+            <field name="release_date">2026-11-10</field>
+            <field name="image_1920" type="base64" file="movie_ticket_booking/static/demo/poster_3.png"/>
+        </record>
+        <record id="demo_movie_4" model="movie.movie">
+            <field name="name">Laugh Out Loud</field>
+            <field name="genre">Comedy</field>
+            <field name="duration">2.0</field>
+            <field name="release_date">2026-11-12</field>
+            <field name="image_1920" type="base64" file="movie_ticket_booking/static/demo/poster_4.png"/>
+        </record>
+        <record id="demo_movie_5" model="movie.movie">
+            <field name="name">The Last Frontier</field>
+            <field name="genre">Adventure</field>
+            <field name="duration">2.5</field>
+            <field name="release_date">2026-11-15</field>
+            <field name="image_1920" type="base64" file="movie_ticket_booking/static/demo/poster_5.png"/>
+        </record>
+    </data>
+</odoo>

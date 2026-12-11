@@ -9,6 +9,7 @@
         'data/sequence.xml',
         'data/cron.xml',
         'data/cron_hold.xml',
+        'data/demo_data.xml',
         'views/movie_views.xml',
         'views/theater_views.xml',
         'views/show_views.xml',
@@ -17,6 +18,8 @@
         'views/booking_form_extend.xml',
         'views/booking_payment_views.xml',
         'views/menus.xml',
+        'views/cinema_views.xml',
+        'views/demo_menu.xml',
         'report/show_report.xml',
         'report/booking_ticket.xml',
         'data/mail_template.xml',
@@ -25,6 +28,9 @@
         'views/website_templates.xml',
         'views/website_hold_templates.xml',
         'views/website_ticket_templates.xml',
+        'views/website_screen_templates.xml',
+        'views/pwa_templates.xml',
+        'data/screen_migration.xml',
     ],
     'assets': {
         'web.assets_backend': [
@@ -34,8 +40,10 @@
         ],
         'web.assets_frontend': [
             'movie_ticket_booking/static/src/css/website_booking.css',
+            'movie_ticket_booking/static/src/css/pwa.css',
             'movie_ticket_booking/static/src/js/website_booking.js',
             'movie_ticket_booking/static/src/js/website_hold.js',
+            'movie_ticket_booking/static/src/js/pwa.js',
         ],
     },
     'application': True,
